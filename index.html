@@ -723,12 +723,21 @@ body {
 
         <div class="foodnatiBenefitItem">
 
-            <img src="foodnati/c1.webp"
-                 alt="Easy Food Ordering"
-                 draggable="false"
-                 loading="lazy">
+            <div class="foodnatiBenefitVisual">
 
-            <div class="foodnatiBenefitLine"></div>
+                <img src="foodnati/c1.webp"
+                     alt="Easy Food Ordering"
+                     draggable="false"
+                     loading="lazy">
+
+                <div class="foodnatiBenefitLine"></div>
+
+            </div>
+
+            <div class="foodnatiBenefitText">
+                <span>Offline Prices,</span>
+                <span>Online Convenience</span>
+            </div>
 
         </div>
 
@@ -737,12 +746,21 @@ body {
 
         <div class="foodnatiBenefitItem">
 
-            <img src="foodnati/c2.webp"
-                 alt="Affordable Prices"
-                 draggable="false"
-                 loading="lazy">
+            <div class="foodnatiBenefitVisual">
 
-            <div class="foodnatiBenefitLine"></div>
+                <img src="foodnati/c2.webp"
+                     alt="Affordable Prices"
+                     draggable="false"
+                     loading="lazy">
+
+                <div class="foodnatiBenefitLine"></div>
+
+            </div>
+
+            <div class="foodnatiBenefitText">
+                <span>Lowest Prices</span>
+                <span>on All Items</span>
+            </div>
 
         </div>
 
@@ -751,12 +769,21 @@ body {
 
         <div class="foodnatiBenefitItem">
 
-            <img src="foodnati/c3.webp"
-                 alt="Food Delivery"
-                 draggable="false"
-                 loading="lazy">
+            <div class="foodnatiBenefitVisual">
 
-            <div class="foodnatiBenefitLine"></div>
+                <img src="foodnati/c3.webp"
+                     alt="Food Delivery"
+                     draggable="false"
+                     loading="lazy">
+
+                <div class="foodnatiBenefitLine"></div>
+
+            </div>
+
+            <div class="foodnatiBenefitText">
+                <span>Get Free Delivery</span>
+                <span>on All Orders</span>
+            </div>
 
         </div>
 
@@ -788,7 +815,7 @@ body {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    align-items: center;
+    align-items: start;
     gap: 20px;
 }
 
@@ -796,22 +823,67 @@ body {
 /* IMAGE CONTAINER */
 
 .foodnatiBenefitItem {
+    position: relative;
+
     width: 100%;
     max-width: 300px;
 
     margin: 0 auto;
+    padding-bottom: 18px;
 
     display: flex;
     flex-direction: column;
 
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
 
     background: transparent;
     border: none;
     box-shadow: none;
 
     container-type: inline-size;
+
+    isolation: isolate;
+    overflow: visible;
+}
+
+
+/* LIGHT GREEN BACKGROUND BOX */
+
+.foodnatiBenefitItem::before {
+    content: "";
+
+    position: absolute;
+
+    top: 25px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    background: #DDF2E4;
+
+    border-radius: 18px;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* FIXED VISUAL AREA */
+
+.foodnatiBenefitVisual {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 300 / 260;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    overflow: visible;
 }
 
 
@@ -821,7 +893,7 @@ body {
     display: block;
 
     width: 100%;
-    height: auto;
+    height: 100%;
 
     aspect-ratio: 300 / 260;
 
@@ -839,7 +911,11 @@ body {
 
     border-radius: 10px;
 
-    position: relative;
+    position: absolute;
+
+    left: 50%;
+    top: 100%;
+
     z-index: 1;
 }
 
@@ -852,7 +928,7 @@ body {
 
     margin-top: -4.000cqw;
 
-    transform: translateX(-3.333cqw);
+    transform: translateX(calc(-50% - 3.333cqw));
 }
 
 
@@ -864,11 +940,11 @@ body {
 
     margin-top: -4.000cqw;
 
-    transform: translateX(0.000cqw);
+    transform: translateX(-50%);
 }
 
 
-/* IMAGE 3 LINE - UPDATED */
+/* IMAGE 3 LINE */
 
 .foodnatiBenefitItem:nth-child(3) .foodnatiBenefitLine {
     width: 32.667cqw;
@@ -876,7 +952,50 @@ body {
 
     margin-top: -13.833cqw;
 
-    transform: translateX(0.000cqw);
+    transform: translateX(-50%);
+}
+
+
+/* TEXT - SAME HORIZONTAL ALIGNMENT */
+
+.foodnatiBenefitText {
+    width: 100%;
+
+    margin-top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: clamp(14px, 6cqw, 18px);
+    font-weight: 600;
+
+    color: #000000;
+
+    text-align: center;
+
+    line-height: 1.4;
+    letter-spacing: -0.4px;
+}
+
+
+/* ALWAYS TWO LINES */
+
+.foodnatiBenefitText span {
+    display: block;
+
+    white-space: nowrap;
+}
+
+
+/* FIRST IMAGE TEXT ALIGNMENT */
+
+.foodnatiBenefitItem:nth-child(1) .foodnatiBenefitText {
+    transform: translateX(-3.333cqw);
 }
 
 
@@ -890,11 +1009,17 @@ body {
 
     .foodnatiBenefitsGrid {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 22px;
     }
 
     .foodnatiBenefitItem {
         max-width: 240px;
+        padding-bottom: 16px;
+    }
+
+    .foodnatiBenefitItem::before {
+        top: 25px;
+        border-radius: 16px;
     }
 
 }
