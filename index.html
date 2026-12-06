@@ -1209,5 +1209,229 @@ body {
 }
 
 </style>
+<footer class="foodnatiFooter">
+
+    <div class="foodnatiFooterContent">
+
+        <img src="foodnati/vegiies.webp"
+             class="foodnatiFooterLogo"
+             alt="Foodnati"
+             draggable="false"
+             loading="lazy">
+
+        <div class="foodnatiFooterGrid">
+
+            <!-- GENERAL LINKS -->
+
+            <div class="foodnatiFooterLinks">
+
+                <a href="privacy-policy.html">
+                    Privacy
+                </a>
+
+                <a href="terms-and-conditions.html">
+                    Terms & Conditions
+                </a>
+
+                <a href="support.html">
+                    Help & Support
+                </a>
+
+            </div>
+
+
+            <!-- DELIVERY PARTNERS - DESKTOP ONLY -->
+
+            <div class="foodnatiFooterLinks foodnatiDesktopOnly">
+
+                <h3>For Delivery Partners</h3>
+
+                <a href="https://foodnati.com/delpartner/index.html">
+                    Partner With Us
+                </a>
+
+                <a href="https://foodnati.com/#">
+                    App For You
+                </a>
+
+            </div>
+
+
+            <!-- RESTAURANTS - DESKTOP ONLY -->
+
+            <div class="foodnatiFooterLinks foodnatiDesktopOnly">
+
+                <h3>For Restaurants</h3>
+
+                <a href="https://foodnati.com/respartner/index.html">
+                    Partner With Us
+                </a>
+
+                <a href="https://foodnati.com/#">
+                    App For You
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<style>
+
+/* FOOTER BACKGROUND */
+
+.foodnatiFooter {
+    width: 100%;
+
+    padding: 35px 25px 80px;
+
+    background: #DDF2E4;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+
+/* FOOTER CONTENT */
+
+.foodnatiFooterContent {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+
+/* FOODNATI IMAGE */
+
+.foodnatiFooterLogo {
+    display: block;
+
+    width: 180px;
+    max-width: 80%;
+    height: auto;
+
+    object-fit: contain;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* FOOTER GRID */
+
+.foodnatiFooterGrid {
+    width: 100%;
+
+    margin-top: 18px;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 25px;
+}
+
+
+/* FOOTER LINKS */
+
+.foodnatiFooterLinks {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+
+/* SECTION HEADINGS */
+
+.foodnatiFooterLinks h3 {
+    margin: 0 0 2px;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #15291C;
+
+    line-height: 1.3;
+}
+
+
+/* LINKS */
+
+.foodnatiFooterLinks a {
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #363030;
+
+    text-decoration: none;
+
+    line-height: 1.4;
+
+    transition: color .2s ease;
+}
+
+
+.foodnatiFooterLinks a:hover {
+    color: #07852D;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .foodnatiFooter {
+        padding: 25px 15px 70px;
+    }
+
+    .foodnatiFooterLogo {
+        width: 150px;
+    }
+
+    .foodnatiFooterGrid {
+        margin-top: 15px;
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+    .foodnatiFooterLinks {
+        gap: 12px;
+    }
+
+    .foodnatiFooterLinks a {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    /* HIDE PARTNER SECTIONS ON MOBILE */
+
+    .foodnatiFooter .foodnatiDesktopOnly {
+        display: none !important;
+    }
+
+}
+
+</style>
 </body>
 </html>
