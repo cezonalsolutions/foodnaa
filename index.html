@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Foodnati</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #FFFFFF;
+    font-family: 'Fredoka', sans-serif;
+}
+
+
+/* MAIN DARK GREEN SECTION */
+
+.companySection {
+    width: 100%;
+    padding: 35px 0 0;
+
+    position: relative;
+    overflow: hidden;
+
+    text-align: center;
+    background: #07852D;
+
+    isolation: isolate;
+}
+
+
+/* DARK GREEN DIAMOND BACKGROUND */
+
+.companySection::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 65%;
+
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 48px,
+            rgba(0,60,20,.15) 48px,
+            rgba(0,60,20,.15) 50px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0px,
+            transparent 48px,
+            rgba(0,60,20,.15) 48px,
+            rgba(0,60,20,.15) 50px
+        );
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 35%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 35%,
+        transparent 100%
+    );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* FOODNATI BRAND */
+
+.companyName {
+    position: relative;
+    z-index: 1;
+
+    padding: 0 15px;
+
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(40px, 6vw, 70px);
+    font-weight: 600;
+
+    color: #FF007F;
+
+    line-height: 1;
+    letter-spacing: -1.5px;
+}
+
+
+/* FOODNATI SLOGAN */
+
+.foodnatiPromise {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+
+    margin-top: 12px;
+    padding: 0 15px;
+
+    text-align: center;
+
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* FIRST LINE */
+
+.foodnatiPromiseFirst {
+    font-size: clamp(15px, 2.5vw, 21px);
+    font-weight: 500;
+
+    color: #FFFFFF;
+
+    line-height: 1.4;
+    letter-spacing: -.4px;
+}
+
+
+/* NUMBER ONE */
+
+.foodnatiPromiseFirst span {
+    position: relative;
+    display: inline-block;
+
+    color: #FFDF70;
+    font-weight: 700;
+}
+
+
+/* NUMBER ONE STRIKE LINE */
+
+.foodnatiPromiseFirst span::after {
+    content: "";
+
+    position: absolute;
+
+    left: -3px;
+    right: -3px;
+
+    top: 50%;
+
+    height: 2.5px;
+
+    background: #FFDF70;
+
+    border-radius: 10px;
+
+    transform: rotate(-12deg);
+
+    pointer-events: none;
+}
+
+
+/* SECOND LINE */
+
+.foodnatiPromiseSecond {
+    margin-top: 2px;
+
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+
+    color: #FFFFFF;
+
+    line-height: 1.2;
+    letter-spacing: -.8px;
+}
+
+
+/* MOBILE SECTION */
+
+.mobileSection {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    margin-top: 25px;
+
+    background: transparent;
+    overflow: hidden;
+}
+
+
+/* HORIZONTAL SCROLL */
+
+.mobileScroll {
+    --phone-width: 180px;
+    --phone-height: 365px;
+    --label-height: 34px;
+
+    width: 100%;
+
+    height: calc(
+        var(--phone-height) / 2 + var(--label-height)
+    );
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+    padding: 0 15px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: none;
+
+    scroll-snap-type: x proximity;
+    scroll-padding-left: 15px;
+}
+
+.mobileScroll::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* DESKTOP CENTER ALIGNMENT */
+
+@media (min-width: 601px) {
+
+    .mobileScroll {
+        justify-content: center;
+    }
+
+}
+
+
+/* MOBILE FRAME WRAPPER */
+
+.mobileFrameWrap {
+    flex: 0 0 var(--phone-width);
+    width: var(--phone-width);
+
+    scroll-snap-align: start;
+
+    animation: phoneEntry
+        .85s
+        cubic-bezier(.22,1,.36,1)
+        both;
+}
+
+
+/* APPLICATION NAME */
+
+.mobileAppName {
+    width: 100%;
+    height: var(--label-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 2px 8px;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #FFDF70;
+
+    letter-spacing: -.3px;
+
+    text-align: center;
+    white-space: nowrap;
+
+    line-height: 1.1;
+}
+
+
+/* ENTRY ANIMATION DELAYS */
+
+.mobileFrameWrap:nth-child(1) {
+    animation-delay: .05s;
+}
+
+.mobileFrameWrap:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.mobileFrameWrap:nth-child(3) {
+    animation-delay: .19s;
+}
+
+
+/* WEBSITE OPEN ANIMATION */
+
+@keyframes phoneEntry {
+
+    from {
+        transform: translate3d(0, 240px, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+
+}
+
+
+/* MOBILE FRAME */
+
+.mobileFrame {
+    position: relative;
+
+    width: 100%;
+    height: var(--phone-height);
+
+    padding: 5px;
+
+    background: #171717;
+
+    border: 1px solid #555555;
+    border-radius: 28px;
+
+    overflow: hidden;
+}
+
+
+/* MOBILE SCREEN */
+
+.mobileScreen {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    background: #F5F5F5;
+
+    border-radius: 23px;
+
+    overflow: hidden;
+}
+
+
+/* CAMERA NOTCH */
+
+.mobileNotch {
+    position: absolute;
+
+    top: 8px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 55px;
+    height: 15px;
+
+    background: #171717;
+
+    border-radius: 20px;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+
+/* APPLICATION SCREENSHOT */
+
+.mobileScreen img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: top center;
+
+    pointer-events: none;
+
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .foodnatiPromise {
+        margin-top: 10px;
+    }
+
+    .mobileSection {
+        margin-top: 20px;
+    }
+
+    .mobileScroll {
+        --phone-width: 150px;
+        --phone-height: 305px;
+        --label-height: 30px;
+
+        justify-content: flex-start;
+
+        gap: 10px;
+
+        padding-left: 12px;
+        padding-right: 12px;
+
+        scroll-padding-left: 12px;
+    }
+
+    .mobileAppName {
+        font-size: 13px;
+    }
+
+    .mobileFrame {
+        border-radius: 24px;
+        padding: 4px;
+    }
+
+    .mobileScreen {
+        border-radius: 20px;
+    }
+
+    .mobileNotch {
+        width: 45px;
+        height: 12px;
+        top: 6px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mobileFrameWrap {
+        animation: none !important;
+    }
+
+    .mobileScroll {
+        transform: none !important;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="companySection">
+
+
+    <!-- FOODNATI BRAND -->
+
+    <h1 class="companyName">
+        Foodnati
+    </h1>
+
+
+    <!-- SLOGAN DIRECTLY BELOW FOODNATI -->
+
+    <div class="foodnatiPromise">
+
+        <div class="foodnatiPromiseFirst">
+
+            We don't say we're <span>#1</span>
+
+        </div>
+
+        <div class="foodnatiPromiseSecond">
+
+            We prove it.
+
+        </div>
+
+    </div>
+
+
+    <!-- MOBILE APPLICATIONS -->
+
+    <div class="mobileSection" id="mobileSection">
+
+        <div class="mobileScroll" id="mobileScroll">
+
+
+            <!-- FRAME 01 : FOOD DELIVERY -->
+
+            <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Food Delivery
+                </div>
+
+                <div class="mobileFrame">
+
+                    <div class="mobileScreen">
+
+                        <img src="foodnati/1.PNG"
+                             alt="Food Delivery"
+                             draggable="false">
+
+                        <div class="mobileNotch"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FRAME 02 : RESTAURANT PARTNER -->
+
+            <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Restaurant Partner
+                </div>
+
+                <div class="mobileFrame">
+
+                    <div class="mobileScreen">
+
+                        <img src="foodnati/2.png"
+                             alt="Restaurant Partner"
+                             draggable="false">
+
+                        <div class="mobileNotch"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FRAME 03 : DELIVERY PARTNER -->
+
+            <div class="mobileFrameWrap">
+
+                <div class="mobileAppName">
+                    Delivery Partner
+                </div>
+
+                <div class="mobileFrame">
+
+                    <div class="mobileScreen">
+
+                        <img src="foodnati/3.png"
+                             alt="Delivery Partner"
+                             draggable="false">
+
+                        <div class="mobileNotch"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
