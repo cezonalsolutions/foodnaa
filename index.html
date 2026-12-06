@@ -1025,5 +1025,189 @@ body {
 }
 
 </style>
+<section class="foodnatiDishesSection">
+
+    <h2 class="foodnatiDishesHeading">
+        All your favourite dishes
+    </h2>
+
+</section>
+
+<style>
+
+.foodnatiDishesSection {
+    width: 100%;
+
+    padding: 35px 15px 25px;
+
+    background: #FFFFFF;
+
+    text-align: center;
+    overflow: hidden;
+
+    container-type: inline-size;
+}
+
+
+.foodnatiDishesHeading {
+    width: 100%;
+
+    margin: 0;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: clamp(14px, 5vw, 28px);
+    font-size: min(5cqw, 28px);
+
+    font-weight: 700;
+
+    color: #000000;
+
+    text-align: center;
+    white-space: nowrap;
+
+    letter-spacing: -0.7px;
+    line-height: 1.2;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .foodnatiDishesSection {
+        padding: 25px 12px 20px;
+    }
+
+    .foodnatiDishesHeading {
+        letter-spacing: -0.5px;
+    }
+
+}
+
+</style>
+<section class="foodnatiFavouriteSection">
+
+    <div class="foodnatiFavouriteGrid">
+
+        <img src="foodnati/f1.webp"
+             alt="Favourite Dish 1"
+             loading="lazy"
+             draggable="false">
+
+        <img src="foodnati/f2.webp"
+             alt="Favourite Dish 2"
+             loading="lazy"
+             draggable="false">
+
+        <img src="foodnati/f3.webp"
+             alt="Favourite Dish 3"
+             loading="lazy"
+             draggable="false">
+
+        <img src="foodnati/f4.webp"
+             alt="Favourite Dish 4"
+             loading="lazy"
+             draggable="false">
+
+        <img src="foodnati/f5.webp"
+             alt="Favourite Dish 5"
+             loading="lazy"
+             draggable="false">
+
+        <img src="foodnati/f6.webp"
+             alt="Favourite Dish 6"
+             loading="lazy"
+             draggable="false">
+
+        <img src="foodnati/f7.webp"
+             alt="Favourite Dish 7"
+             loading="lazy"
+             draggable="false">
+
+        <img src="foodnati/f8.webp"
+             alt="Favourite Dish 8"
+             loading="lazy"
+             draggable="false">
+
+    </div>
+
+</section>
+
+<style>
+
+/* MAIN SECTION */
+
+.foodnatiFavouriteSection {
+    width: 100%;
+    padding: 5px 20px 30px;
+
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+
+/* DESKTOP - FOUR IMAGES PER ROW */
+
+.foodnatiFavouriteGrid {
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: center;
+    justify-items: center;
+
+    gap: 15px;
+}
+
+
+/* FOOD IMAGES */
+
+.foodnatiFavouriteGrid img {
+    display: block;
+
+    width: 100%;
+    max-width: 250px;
+
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* MOBILE - TWO IMAGES PER ROW */
+
+@media (max-width: 600px) {
+
+    .foodnatiFavouriteSection {
+        padding: 5px 12px 25px;
+    }
+
+    .foodnatiFavouriteGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+
+    .foodnatiFavouriteGrid img {
+        width: 100%;
+        max-width: 100%;
+    }
+
+}
+
+</style>
 </body>
 </html>
