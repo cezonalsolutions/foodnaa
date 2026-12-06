@@ -45,7 +45,6 @@ body {
     content: "";
 
     position: absolute;
-
     top: 0;
     left: 0;
     right: 0;
@@ -87,11 +86,51 @@ body {
 }
 
 
-/* FOODNATI BRAND - EXACT SPLASH COLOR */
+/* SPRING DECORATION */
+
+.foodnatiSpring {
+    position: absolute;
+
+    width: 135px;
+    height: auto;
+
+    object-fit: contain;
+
+    z-index: 1;
+
+    pointer-events: none;
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+/* LEFT SPRING - TOP LEFT */
+
+.foodnatiSpringLeft {
+    top: 0;
+    left: 0;
+
+    transform: rotate(0deg);
+}
+
+
+/* RIGHT SPRING - BOTTOM RIGHT */
+
+.foodnatiSpringRight {
+    top: auto;
+    bottom: 0;
+    right: 0;
+
+    transform: rotate(180deg);
+}
+
+
+/* FOODNATI BRAND */
 
 .companyName {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     padding: 0 15px;
 
@@ -110,7 +149,7 @@ body {
 
 .foodnatiPromise {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     width: 100%;
 
@@ -158,7 +197,6 @@ body {
 
     left: -3px;
     right: -3px;
-
     top: 50%;
 
     height: 2.5px;
@@ -194,7 +232,7 @@ body {
 
 .mobileSection {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 
     width: 100%;
     margin-top: 25px;
@@ -402,6 +440,23 @@ body {
 
 @media (max-width: 600px) {
 
+    .foodnatiSpring {
+        width: 65px;
+    }
+
+    .foodnatiSpringLeft {
+        top: 0;
+        left: 0;
+    }
+
+    .foodnatiSpringRight {
+        top: auto;
+        bottom: 0;
+        right: 0;
+
+        transform: rotate(180deg);
+    }
+
     .foodnatiPromise {
         margin-top: 10px;
     }
@@ -468,6 +523,28 @@ body {
 <body>
 
 <section class="companySection">
+
+
+    <!-- LEFT SPRING - TOP LEFT -->
+
+    <img
+        src="foodnati/spring.png"
+        class="foodnatiSpring foodnatiSpringLeft"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+    >
+
+
+    <!-- RIGHT SPRING - BOTTOM RIGHT -->
+
+    <img
+        src="foodnati/spring.png"
+        class="foodnatiSpring foodnatiSpringRight"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+    >
 
 
     <!-- FOODNATI BRAND -->
