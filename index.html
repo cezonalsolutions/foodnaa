@@ -23,7 +23,7 @@ body {
 }
 
 
-/* MAIN DARK GREEN SECTION */
+/* MAIN SECTION */
 
 .companySection {
     width: 100%;
@@ -39,7 +39,7 @@ body {
 }
 
 
-/* DARK GREEN DIAMOND BACKGROUND */
+/* DIAMOND BACKGROUND */
 
 .companySection::before {
     content: "";
@@ -86,7 +86,7 @@ body {
 }
 
 
-/* SPRING DECORATION */
+/* SPRING IMAGES */
 
 .foodnatiSpring {
     position: absolute;
@@ -105,7 +105,7 @@ body {
 }
 
 
-/* LEFT SPRING - TOP LEFT */
+/* LEFT SPRING */
 
 .foodnatiSpringLeft {
     top: 0;
@@ -115,7 +115,7 @@ body {
 }
 
 
-/* RIGHT SPRING - BOTTOM RIGHT */
+/* RIGHT SPRING - DESKTOP */
 
 .foodnatiSpringRight {
     top: auto;
@@ -162,8 +162,6 @@ body {
 }
 
 
-/* FIRST LINE */
-
 .foodnatiPromiseFirst {
     font-family: 'Kalam', cursive;
 
@@ -187,8 +185,6 @@ body {
     font-weight: 700;
 }
 
-
-/* NUMBER ONE STRIKE LINE */
 
 .foodnatiPromiseFirst span::after {
     content: "";
@@ -272,6 +268,7 @@ body {
     scroll-padding-left: 15px;
 }
 
+
 .mobileScroll::-webkit-scrollbar {
     display: none;
 }
@@ -331,7 +328,7 @@ body {
 }
 
 
-/* ENTRY ANIMATION DELAYS */
+/* ENTRY ANIMATION */
 
 .mobileFrameWrap:nth-child(1) {
     animation-delay: .05s;
@@ -345,8 +342,6 @@ body {
     animation-delay: .19s;
 }
 
-
-/* WEBSITE OPEN ANIMATION */
 
 @keyframes phoneEntry {
 
@@ -444,18 +439,27 @@ body {
         width: 65px;
     }
 
+
+    /* LEFT SPRING - NO CHANGE */
+
     .foodnatiSpringLeft {
         top: 0;
         left: 0;
     }
 
+
+    /* RIGHT SPRING - ABOVE MOBILE FRAMES */
+
     .foodnatiSpringRight {
         top: auto;
-        bottom: 0;
+
+        bottom: calc(305px / 2 + 30px);
+
         right: 0;
 
         transform: rotate(180deg);
     }
+
 
     .foodnatiPromise {
         margin-top: 10px;
@@ -525,7 +529,7 @@ body {
 <section class="companySection">
 
 
-    <!-- LEFT SPRING - TOP LEFT -->
+    <!-- LEFT SPRING -->
 
     <img
         src="foodnati/spring.png"
@@ -536,7 +540,7 @@ body {
     >
 
 
-    <!-- RIGHT SPRING - BOTTOM RIGHT -->
+    <!-- RIGHT SPRING -->
 
     <img
         src="foodnati/spring.png"
@@ -559,15 +563,11 @@ body {
     <div class="foodnatiPromise">
 
         <div class="foodnatiPromiseFirst">
-
             We don't say we're <span>#1</span>
-
         </div>
 
         <div class="foodnatiPromiseSecond">
-
             We prove it.
-
         </div>
 
     </div>
@@ -580,7 +580,7 @@ body {
         <div class="mobileScroll" id="mobileScroll">
 
 
-            <!-- FRAME 01 : FOOD DELIVERY -->
+            <!-- FOOD DELIVERY -->
 
             <div class="mobileFrameWrap">
 
@@ -605,7 +605,7 @@ body {
             </div>
 
 
-            <!-- FRAME 02 : RESTAURANT PARTNER -->
+            <!-- RESTAURANT PARTNER -->
 
             <div class="mobileFrameWrap">
 
@@ -630,7 +630,7 @@ body {
             </div>
 
 
-            <!-- FRAME 03 : DELIVERY PARTNER -->
+            <!-- DELIVERY PARTNER -->
 
             <div class="mobileFrameWrap">
 
@@ -662,4 +662,4 @@ body {
 </section>
 
 </body>
-</htm
+</html>
