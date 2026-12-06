@@ -1273,6 +1273,23 @@ body {
 
             </div>
 
+
+            <!-- APP STORE IMAGES - MOBILE ONLY -->
+
+            <div class="foodnatiFooterApps">
+
+                <img src="foodnati/google.avif"
+                     alt="Google Play"
+                     draggable="false"
+                     loading="lazy">
+
+                <img src="foodnati/apple.avif"
+                     alt="App Store"
+                     draggable="false"
+                     loading="lazy">
+
+            </div>
+
         </div>
 
     </div>
@@ -1395,6 +1412,13 @@ body {
 }
 
 
+/* APP STORE IMAGES - HIDDEN ON PC */
+
+.foodnatiFooterApps {
+    display: none;
+}
+
+
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
@@ -1410,9 +1434,11 @@ body {
     .foodnatiFooterGrid {
         margin-top: 15px;
 
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 
-        gap: 0;
+        align-items: start;
+
+        gap: 15px;
     }
 
     .foodnatiFooterLinks {
@@ -1424,10 +1450,39 @@ body {
         font-weight: 600;
     }
 
-    /* HIDE PARTNER SECTIONS ON MOBILE */
+
+    /* HIDE PARTNER SECTIONS */
 
     .foodnatiFooter .foodnatiDesktopOnly {
         display: none !important;
+    }
+
+
+    /* SHOW APP STORE IMAGES */
+
+    .foodnatiFooterApps {
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: flex-end;
+
+        gap: 10px;
+
+        width: 100%;
+    }
+
+    .foodnatiFooterApps img {
+        display: block;
+
+        width: 130px;
+        max-width: 100%;
+        height: auto;
+
+        object-fit: contain;
+
+        user-select: none;
+        -webkit-user-drag: none;
     }
 
 }
